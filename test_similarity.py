@@ -1,10 +1,15 @@
 import requests
 import math
 import json
+import os
+
+api_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
+if not api_key:
+    raise SystemExit("Set the SILICONFLOW_API_KEY environment variable before running this script.")
 
 url = "https://api.siliconflow.cn/v1/embeddings"
 headers = {
-    "Authorization": "Bearer sk-kpchnxeszrcfkgnecthwyrqfsvmredgthaobezxsnjoyjzxd",
+    "Authorization": f"Bearer {api_key}",
     "Content-Type": "application/json"
 }
 
